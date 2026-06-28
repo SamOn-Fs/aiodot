@@ -92,10 +92,7 @@ class MyDotClient:
             resp.raise_for_status()
             return await resp.json() if "json" in resp.content_type else await resp.text()
 
-<<<<<<< HEAD
     # ============ Profile ============
-=======
->>>>>>> feature/chat-and-donations
     async def get_me(self) -> User:
         return User.from_dict(await self._get("/auth/profile/"))
 
@@ -128,9 +125,6 @@ class MyDotClient:
         ok = await self.upload_avatar_put(upload_url, file_path, content_type)
         return req.get("avatar_key") or req.get("key") if ok else None
 
-<<<<<<< HEAD
-    # ============ Social ============
-=======
     async def upload_header(self, file_path: str, filename: str = "header.jpg", content_type: str = "image/jpeg") -> Optional[str]:
         import os
         if not os.path.exists(file_path):
@@ -149,7 +143,7 @@ class MyDotClient:
                 return None
         return req.get("header_key") or req.get("key")
 
->>>>>>> feature/chat-and-donations
+    # ============ Social ============
     async def follow(self, user_id: str) -> bool:
         await self._post("/auth/follow/", json={"target_id": user_id})
         return True
@@ -174,10 +168,7 @@ class MyDotClient:
         await self._post("/auth/unmute/", json={"target_id": user_id})
         return True
 
-<<<<<<< HEAD
     # ============ Users ============
-=======
->>>>>>> feature/chat-and-donations
     async def get_user_followers(self, username: str, page_size: int = 20) -> Dict:
         return await self._get(f"/auth/{username}/followers/", params={"page_size": page_size})
 
@@ -187,10 +178,7 @@ class MyDotClient:
     async def search_users(self, query: str) -> Any:
         return await self._get("/auth/profile/search", params={"q": query})
 
-<<<<<<< HEAD
     # ============ Dots ============
-=======
->>>>>>> feature/chat-and-donations
     async def get_dot(self, dot_id: str) -> Dot:
         return Dot.from_dict(await self._get(f"/dots/{dot_id}/"))
 
@@ -271,10 +259,7 @@ class MyDotClient:
         await self._patch(f"/posts/{dot_id}/permissions/", json={"reply_permission": permission})
         return True
 
-<<<<<<< HEAD
     # ============ Feed ============
-=======
->>>>>>> feature/chat-and-donations
     async def home_feed(self, page_size: int = 40) -> Dict:
         return await self._get("/feed/suggestions/timeline/", params={"page_size": page_size})
 
@@ -293,10 +278,7 @@ class MyDotClient:
             p["cursor"] = cursor
         return await self._get(f"/topics/{topic_id}/dots/", params=p)
 
-<<<<<<< HEAD
     # ============ Notifications ============
-=======
->>>>>>> feature/chat-and-donations
     async def get_notifications(self, page_size: int = 50) -> Dict:
         return await self._get("/notifications/", params={"page_size": page_size})
 
@@ -310,27 +292,18 @@ class MyDotClient:
         await self._post("/notifications/read-all/")
         return True
 
-<<<<<<< HEAD
     # ============ Bookmarks ============
     async def get_bookmarks(self, limit: int = 20) -> Dict:
         return await self._get("/dots/bookmarks/", params={"limit": limit})
 
     # ============ Trending ============
-=======
-    async def get_bookmarks(self, limit: int = 20) -> Dict:
-        return await self._get("/dots/bookmarks/", params={"limit": limit})
-
->>>>>>> feature/chat-and-donations
     async def get_trending_hashtags(self) -> Any:
         return await self._get("/dots/hashtags/trending/")
 
     async def get_trending_media(self, limit: int = 24) -> Dict:
         return await self._get("/dots/media/trending/", params={"limit": limit})
 
-<<<<<<< HEAD
     # ============ Composer ============
-=======
->>>>>>> feature/chat-and-donations
     async def get_composer_state(self) -> Dict:
         return await self._get("/composer/state/")
 
@@ -348,10 +321,7 @@ class MyDotClient:
         await self._delete(f"/composer/thread/{index}/")
         return True
 
-<<<<<<< HEAD
     # ============ Threads ============
-=======
->>>>>>> feature/chat-and-donations
     async def create_threads(self, post_id: str, threads_data: Dict) -> Dict:
         return await self._post(f"/posts/{post_id}/threads/", json=threads_data)
 
@@ -361,10 +331,7 @@ class MyDotClient:
     async def get_threads_view(self, post_id: str) -> Dict:
         return await self._get(f"/posts/{post_id}/threads/view/")
 
-<<<<<<< HEAD
     # ============ Wallet ============
-=======
->>>>>>> feature/chat-and-donations
     async def create_wallet(self, data: Dict) -> Dict:
         return await self._post("/wallet/create/", json=data)
 
@@ -382,9 +349,7 @@ class MyDotClient:
     async def toggle_wallet_default(self, wallet_id: str) -> None:
         await self._post(f"/wallet/toggle/{wallet_id}/")
 
-<<<<<<< HEAD
-    # ============ Other ============
-=======
+    # ============ Chat ============
     async def get_conversations(self, tab: str = "all", offset: int = 0, limit: int = 20) -> Dict[str, Any]:
         params = {"tab": tab, "offset": offset, "limit": limit}
         return await self._get("/chat/conversations/", params=params)
@@ -414,6 +379,7 @@ class MyDotClient:
         params = {"q": query, "tab": tab, "offset": offset}
         return await self._get("/chat/search/", params=params)
 
+    # ============ Donations ============
     async def get_donators(self, post_id: str, limit: int = 20, cursor: str = None) -> Dict[str, Any]:
         params = {"limit": limit}
         if cursor:
@@ -425,7 +391,7 @@ class MyDotClient:
         data = await self._get("/reward/most-donators/", params=params)
         return data.get("results", []) if isinstance(data, dict) else data
 
->>>>>>> feature/chat-and-donations
+    # ============ Other ============
     async def get_alerts(self) -> Any:
         return await self._get("/utils/alerts/active/")
 
